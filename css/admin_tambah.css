@@ -1,0 +1,343 @@
+.admin-page {
+    min-height: calc(100vh - 70px);
+    background: #f1f5f9;
+}
+
+.admin-page.admin-grid {
+    display: grid;
+    grid-template-columns: 480px minmax(620px, 860px);
+    justify-content: center;
+    gap: 32px;
+    padding: 80px 40px;
+}
+
+.admin-form-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 36px 34px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.15);
+    animation: fadeUp .6s ease;
+}
+
+.admin-list-card {
+    max-width: 860px;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.form-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid #cbd5f5;
+    font-size: 15px;
+    background: transparent;
+}
+
+.form-group label {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #64748b;
+    background: #fff;
+    padding: 0 6px;
+    pointer-events: none;
+    transition: .25s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.2);
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 12px;
+    color: #2563eb;
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 16px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(37,99,235,.45);
+}
+
+.admin-table {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.admin-row {
+    background: #f8fafc;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    display: grid;
+    grid-template-columns: 1.6fr 1.4fr auto auto;
+    gap: 18px;
+    align-items: center;
+    transition: .25s;
+}
+
+.admin-row:hover {
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(0,0,0,.08);
+    transform: translateY(-2px);
+}
+
+.admin-row input {
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid #c7d2fe;
+    font-size: 14px;
+    background: #fff;
+}
+
+.admin-row input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.btn-mini {
+    height: 46px;
+    padding: 0 20px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(37,99,235,.35);
+    transition: .25s;
+}
+
+.btn-mini:hover {
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    height: 46px;
+    width: 46px;
+    border-radius: 14px;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .2s;
+}
+
+.btn-delete:hover {
+    background: #fecaca;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-search {
+    margin-bottom: 20px;
+}
+
+.admin-search input {
+    width: 100%;
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 14px;
+    border: 1px solid #c7d2fe;
+    font-size: 14px;
+    background: #ffffff;
+    outline: none;
+    transition: .25s;
+}
+
+.admin-search input::placeholder {
+    color: #94a3b8;
+}
+
+.admin-search input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.2);
+}
+
+
+.toast {
+    position: fixed;
+    top: 88px; 
+    right: 24px;
+    min-width: 280px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 9999;
+    box-shadow: 0 20px 40px rgba(0,0,0,.25);
+    animation: slideIn .4s ease, fadeOut .4s ease 3.2s forwards;
+}
+
+
+.toast-success {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.toast-error {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    z-index: 9998; 
+}
+
+.modal-box {
+    width: 360px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 26px 24px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,.25);
+    animation: modalScale .25s ease;
+}
+
+.modal-box h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #0f172a;
+}
+
+.modal-box p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-actions button,
+.modal-actions a {
+    flex: 1;
+    height: 44px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: #e5e7eb;
+    border: none;
+    color: #334155;
+    transition: .2s;
+}
+
+.btn-cancel:hover {
+    background: #d1d5db;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .25s;
+}
+
+.btn-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(239,68,68,.45);
+}
+
+@keyframes modalScale {
+    from {
+        transform: scale(.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
